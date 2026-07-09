@@ -122,8 +122,9 @@
   .split-legend .dot{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:1px}
 
   .chartbox{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 8px 4px;margin-top:11px}
-  .chart-cap{color:var(--muted);font-size:11px;padding:0 4px 6px;display:flex;justify-content:space-between;align-items:center}
-  .chart-cap .leg{display:flex;gap:11px}
+  .chart-cap{color:var(--muted);font-size:11px;padding:0 4px 6px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2px 8px}
+  .chart-cap .leg{display:flex;gap:9px;flex-wrap:wrap}
+  .chart-cap .leg i.dash{height:0;border-top:2px dashed var(--heur);background:none!important}
   .chart-cap .leg span{display:inline-flex;align-items:center;gap:4px}
   .chart-cap .leg i{width:11px;height:3px;border-radius:2px;display:inline-block}
   svg .grid{stroke:var(--border);stroke-width:1}
@@ -131,6 +132,7 @@
   svg .area{fill:var(--heur);opacity:.13}
   svg .rew{fill:none;stroke:var(--heur);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
   svg .pw{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  svg .hh{fill:none;stroke:var(--heur);stroke-width:1.6;stroke-dasharray:4 3;opacity:.9;stroke-linejoin:round;stroke-linecap:round}
   svg .dl{fill:none;stroke:var(--good);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
   svg .finishband{fill:var(--accent);opacity:.09}
   svg .curline{stroke:var(--text);stroke-width:1;stroke-dasharray:3 3;opacity:.5}
@@ -224,8 +226,9 @@
       <div class="chartbox">
         <div class="chart-cap">
           <div class="leg">
-            <span><i style="background:var(--heur)"></i>% correct (reward)</span>
-            <span><i style="background:var(--accent)"></i>net P(solve)</span>
+            <span><i style="background:var(--heur)"></i>raw reward</span>
+            <span><i class="dash"></i>depth-3 lookahead</span>
+            <span><i style="background:var(--accent)"></i>P(solve)</span>
           </div>
           <span class="num" id="c-now"></span>
         </div>
@@ -407,6 +410,8 @@
       for(let j=0;j<n;j++){ const x=X(j).toFixed(1),y=Y(pcs[j]).toFixed(1); ln+=(j?' L ':'M ')+x+' '+y; if(j)ar+=' L '+x+' '+y; }
       ar+=' L '+X(n-1).toFixed(1)+' '+Y(0).toFixed(1)+' L '+X(0).toFixed(1)+' '+Y(0).toFixed(1)+' Z';
       p.push('<path class="area" d="'+ar+'"/>'); p.push('<path class="rew" d="'+ln+'"/>');
+      let hl=''; for(let j=0;j<n;j++) hl+=(j?' L ':'M ')+X(j).toFixed(1)+' '+Y(netA.H[j]).toFixed(1);
+      p.push('<path class="hh" d="'+hl+'"/>');
       let pl=''; for(let j=0;j<n;j++) pl+=(j?' L ':'M ')+X(j).toFixed(1)+' '+Y(netA.pwin[j]).toFixed(1);
       p.push('<path class="pw" d="'+pl+'"/>');
       p.push('<text class="axl" x="'+PADL+'" y="'+(CH-3)+'">scramble</text>');
