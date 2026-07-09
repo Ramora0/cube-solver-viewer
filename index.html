@@ -458,7 +458,7 @@
     const isFin = forward ? (step>=tailStart) : (step-1>=tailStart);
     cue.textContent=M.move_names[m].replace("'","′")+(forward?'':' ⟲'); cue.className='movecue show'+(isFin?' finish':'');
     turn={layerSet,axisIdx,deg,prog:0}; anim={target:(forward?step+1:step-1)};
-    const t0=performance.now(), D=dur();
+    const t0=performance.now(), D=dur()*Math.abs(deg)/90;   // 180° turns take 2x as long -> same angular speed
     (function tick(now){ if(!anim) return; let t=(now-t0)/D; if(t>1)t=1; turn.prog=ease(t); draw();
       if(t<1){ requestAnimationFrame(tick); }
       else { const tg=anim.target; anim=null; turn=null; step=tg; cue.className='movecue'; renderStep(); if(playing) scheduleNext(); }
